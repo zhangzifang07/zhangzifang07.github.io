@@ -1,6 +1,6 @@
 ---
 title: 从零打造 Hexo 博客自动化技能：一次完整的 Skill 开发实战
-excerpt: 记录如何用 WorkBuddy 的 skill-creator 从零创建一个 Hexo 博客写作技能，涵盖需求澄清、项目探查、设计说明书、骨架初始化、文件填充与实测门禁的完整流程，并讲清技能三级加载与渐进式披露的实现原理。
+excerpt: 完整记录一个 Hexo 博客写作技能从需求澄清、项目探查、六步创建到 v3 三轮迭代的全过程，讲透技能三级加载与门禁设计，并复盘带图实测中发现的图片引用陷阱——技能是越用越好的。
 date: 2026-12-08 16:21:06
 permalink: /2026/12/08/build-hexo-blog-automation-skill/
 tags:
