@@ -1,0 +1,1056 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/favicon.svg">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="zhangzifang">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="从一台海信电视的型号读起，一路搞懂 Linux 内核与 Android 的关系、VIDAA 的前世今生、ADB 调试原理，最后拆解一个第三方桌面项目是如何在国产电视上&quot;抢&quot;回主页键的。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="从海信85A7ND到Aerial桌面：一次Android TV折腾入门">
+<meta property="og:url" content="https://zhangzifang07.github.io/2026/12/08/hisense-85a7nd-aerial-android-tv-guide/index.html">
+<meta property="og:site_name" content="Zhang的个人博客">
+<meta property="og:description" content="从一台海信电视的型号读起，一路搞懂 Linux 内核与 Android 的关系、VIDAA 的前世今生、ADB 调试原理，最后拆解一个第三方桌面项目是如何在国产电视上&quot;抢&quot;回主页键的。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-08T09:12:31.000Z">
+<meta property="article:modified_time" content="2026-12-08T09:14:37.786Z">
+<meta property="article:author" content="zhangzifang">
+<meta property="article:tag" content="Aerial">
+<meta property="article:tag" content="Android">
+<meta property="article:tag" content="Linux">
+<meta property="article:tag" content="智能电视">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>从海信85A7ND到Aerial桌面：一次Android TV折腾入门 - Zhang的个人博客</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="/css/custom.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"zhangzifang07.github.io","root":"/","version":"1.9.9","typing":{"enable":false,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 40vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Zhang的个人博客</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>文章</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>文章</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/morning-lake.webp') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.2)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle">从海信85A7ND到Aerial桌面：一次Android TV折腾入门</span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-08 17:12" pubdate>
+          2026-12-08
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          4.9k 字
+        
+      </span>
+    
+
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">从海信85A7ND到Aerial桌面：一次Android TV折腾入门</h1>
+            
+              <p id="updated-time" class="note note-info" style="">
+                
+                  
+                    本文最后更新于 2026-12-08
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body">
+                
+                <p>起因很简单：家里换了台海信 85A7ND，想给它装个清爽的第三方桌面（去掉开机广告和推荐流），结果从一个型号问题一路追问到了操作系统底层。这篇把整条思考链记下来——<strong>看见一个现象，然后一层层往下拆</strong>，其实比结论本身更有意思。</p>
+<h2 id="一、型号里的秘密：85A7ND-怎么读"><a href="#一、型号里的秘密：85A7ND-怎么读" class="headerlink" title="一、型号里的秘密：85A7ND 怎么读"></a>一、型号里的秘密：85A7ND 怎么读</h2><p>电视型号不是随便起的，它是一段把尺寸、定位、年份都编码进去的字符串。拆开看：</p>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>85</strong></td>
+<td>屏幕尺寸，85 英寸</td>
+</tr>
+<tr>
+<td><strong>A</strong></td>
+<td>产品系列：A 系列，大众&#x2F;入门级 LED，国内多为线下渠道机型</td>
+</tr>
+<tr>
+<td><strong>7</strong></td>
+<td>系列内的定位档位，数字越大级别越高（A7 高于 A5、A6）</td>
+</tr>
+<tr>
+<td><strong>N</strong></td>
+<td>年份代码：<strong>2024 年款</strong></td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>迭代&#x2F;版本后缀，区分同款细分配置或后续批次</td>
+</tr>
+</tbody></table>
+<h3 id="为什么-N-就是-2024？"><a href="#为什么-N-就是-2024？" class="headerlink" title="为什么 N 就是 2024？"></a>为什么 N 就是 2024？</h3><p>海信从 2021 年起启用了一套全球统一的命名法，用一个字母标记<strong>发布年份</strong>（注意是发布年份，不是生产年份）：</p>
+<table>
+<thead>
+<tr>
+<th>字母</th>
+<th>年份</th>
+<th>字母</th>
+<th>年份</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>2014</td>
+<td>K</td>
+<td>2023</td>
+</tr>
+<tr>
+<td>B</td>
+<td>2015</td>
+<td><strong>N</strong></td>
+<td><strong>2024</strong></td>
+</tr>
+<tr>
+<td>C</td>
+<td>2016</td>
+<td>Q</td>
+<td>2025</td>
+</tr>
+<tr>
+<td>D</td>
+<td>2017</td>
+<td>S</td>
+<td>2026</td>
+</tr>
+<tr>
+<td>E</td>
+<td>2018</td>
+<td>F</td>
+<td>2019</td>
+</tr>
+<tr>
+<td>G</td>
+<td>2021</td>
+<td>H</td>
+<td>2022</td>
+</tr>
+</tbody></table>
+<p>📌 规律：字母大体按字母表往后排，但<strong>不连续</strong>——跳过了 I、J、L、M、O、P、R。行业常见做法是避开 <strong>I（易和 1 混）、O（易和 0 混）</strong> 这类易误读字母。至于为什么偏偏选 G、K、N、Q、S，官方没细说，可以理解为它自定义的递增序列。</p>
+<h3 id="同门横向对比"><a href="#同门横向对比" class="headerlink" title="同门横向对比"></a>同门横向对比</h3><p>同为 2024 款（N 结尾），从入门到旗舰大致是这样一条线：</p>
+<table>
+<thead>
+<tr>
+<th>型号</th>
+<th>系列定位</th>
+<th>面板&#x2F;背光</th>
+<th>刷新率</th>
+<th>峰值亮度</th>
+<th>85 寸首发价</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>85A7ND</strong>（我的）</td>
+<td>A 大众入门</td>
+<td>普通 LED</td>
+<td>240Hz</td>
+<td>—</td>
+<td>入门档</td>
+</tr>
+<tr>
+<td>85U7N</td>
+<td>U 中端 ULED</td>
+<td>Mini LED，576 分区</td>
+<td>144Hz</td>
+<td>约 1300nits</td>
+<td>约 16999 元</td>
+</tr>
+<tr>
+<td>85U8N Pro</td>
+<td>U 高端 ULED</td>
+<td>Mini LED，5000+ 分区</td>
+<td>144Hz</td>
+<td>约 3000nits</td>
+<td>约 27999 元</td>
+</tr>
+<tr>
+<td>UX</td>
+<td>旗舰参考级</td>
+<td>Mini LED，40000+ 分区</td>
+<td>—</td>
+<td>约 10000nits</td>
+<td>98 寸约 46999 元</td>
+</tr>
+</tbody></table>
+<p>⚠️ 两个容易踩的坑：</p>
+<ol>
+<li><strong>别被数字大小骗了</strong>：A7 里的 7 和 U7 里的 7 不是一回事。数字只在<strong>同一系列内</strong>比高低（U8 &gt; U7 &gt; U6），跨系列不能比。</li>
+<li><strong>我的 A7ND 优势在高刷不在画质</strong>：240Hz 比 U7N&#x2F;U8N 的 144Hz 还高，看体育、打游戏顺；但它是普通 LED，没有 Mini LED 分区背光，峰值亮度、暗场、对比度跟 U 系列差距明显。</li>
+</ol>
+<blockquote>
+<p>型号只包含尺寸、定位和年份。面板、芯片、刷新率这些得看具体参数表——这台的实际配置是 4K LED、240Hz、94% DCI-P3、四核 A73、4GB&#x2F;64GB、支持杜比视界&#x2F;MEMC&#x2F;VRR&#x2F;ALLM。</p>
+</blockquote>
+<h2 id="二、电视到底是不是”安卓手机”？"><a href="#二、电视到底是不是”安卓手机”？" class="headerlink" title="二、电视到底是不是”安卓手机”？"></a>二、电视到底是不是”安卓手机”？</h2><p>我的初始理解是”电视就是安卓手机系统”。查完发现<strong>对了一半</strong>：手机和电视都跑在 Linux 内核 + Android 框架上，但从框架往上就分叉了——电视把”触摸交互”换成”遥控器焦点导航”，加了一堆 TV 专属系统服务，国产厂商还把自家桌面做成了系统级应用。</p>
+<p>打个比方：<strong>手机和电视像是同一套 JDK 编译出来的两个不同发行版</strong>，底层 API 一样，但玩法完全不同。</p>
+<h3 id="先厘清三个”操作系统”"><a href="#先厘清三个”操作系统”" class="headerlink" title="先厘清三个”操作系统”"></a>先厘清三个”操作系统”</h3><p>这一问牵出更根本的概念问题——Linux 是操作系统吗？和 Windows 对应吗？</p>
+<ul>
+<li><strong>Linux 严格说是内核（kernel）</strong>，不是完整操作系统。内核只管 CPU、内存、进程、磁盘、网卡，你自己没法直接用它——没有桌面、没有 shell。</li>
+<li>日常说的”Linux 系统”其实是 <strong>Linux 发行版</strong>（Ubuntu、Debian…）&#x3D; 内核 + GNU 工具 + 图形界面 + 应用软件。</li>
+<li><strong>Windows 对应的是整个产品，它的内核叫 NT</strong>。所以”Linux 比 Windows”要分两层：拿 Ubuntu 比 Windows 11 是完整系统对完整系统 ✅；拿 Linux 内核比 Windows 是拿发动机比整车 ❌。</li>
+</ul>
+<p>用我熟悉的 Java 栈类比，一切就通了：</p>
+<table>
+<thead>
+<tr>
+<th>系统世界</th>
+<th>类比</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>硬件</td>
+<td>裸服务器</td>
+</tr>
+<tr>
+<td><strong>Linux 内核</strong></td>
+<td><strong>JVM</strong>：管内存、线程、进程、文件、设备驱动</td>
+</tr>
+<tr>
+<td>GNU 库 + 桌面环境</td>
+<td>基础类库 + 一套前端框架</td>
+</tr>
+<tr>
+<td><strong>Android 框架</strong></td>
+<td><strong>Spring Boot</strong>：Activity 生命周期 ≈ Bean 生命周期，Intent ≈ 消息事件，Manifest ≈ 配置注册中心</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td>另一家自产的 JVM + 全家桶，内核叫 NT</td>
+</tr>
+</tbody></table>
+<p>所以 <strong>Android 和 Ubuntu 是跑在同一个 JVM（Linux 内核）上的两套不同框架</strong>。你写 Java 不感觉 JVM 存在，Android App 也基本不感觉内核存在。</p>
+<blockquote>
+<p>⚠️ 细节：Android 没用 GNU 的 C 库&#x2F;工具链，而是自己写了 bionic libc，所以严格讲它不该叫”GNU&#x2F;Linux 分支”，只能叫”用 Linux 内核做底座的独立系统”。Google 不自己写内核，是因为 Linux 成熟、免费、驱动齐全——跟做二开时”基于成熟平台扩展、不重复造轮子”一个思路。</p>
+</blockquote>
+<h2 id="三、VIDAA-Vidda-VIDAA-TV：三个长得像的东西"><a href="#三、VIDAA-Vidda-VIDAA-TV：三个长得像的东西" class="headerlink" title="三、VIDAA &#x2F; Vidda &#x2F; VIDAA_TV：三个长得像的东西"></a>三、VIDAA &#x2F; Vidda &#x2F; VIDAA_TV：三个长得像的东西</h2><p>下一个问题是”我的电视型号和 VIDAA_TV 是什么关系”。结论：<strong>85A7ND 和 VIDAA_TV 是同一台电视的两个名字</strong>——一个给人看，一个给机器看。</p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>是什么</th>
+<th>跟我的关系</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>VIDAA</strong>（双 a）</td>
+<td>海信的智能电视操作系统</td>
+<td>电视跑的系统外壳</td>
+</tr>
+<tr>
+<td><strong>Vidda</strong>（双 d）</td>
+<td>海信的年轻化硬件子品牌</td>
+<td>另一条产品线，跟 A7 不是一回事</td>
+</tr>
+<tr>
+<td><strong>VIDAA_TV</strong></td>
+<td>系统里 <code>ro.product.model</code> 的取值</td>
+<td>ADB 读出来、项目兼容表里写的名字</td>
+</tr>
+</tbody></table>
+<p>用开发视角说：<code>85A7ND</code> 相当于<strong>产品版本号&#x2F;业务编号</strong>，给人看、做市场定位；<code>VIDAA_TV</code> 相当于<strong>代码里统一的 device 标识</strong>，给程序和固件看——一个固件刷到几十款电视上，内部没必要为每款改型号名。</p>
+<p>📌 实际意义：搜”85A7ND + Aerial”可能什么都搜不到，但搜”VIDAA_TV + 主板型号”就能找到同门经验。到底报什么值，连上 ADB 两条命令见分晓：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash">adb shell getprop ro.product.model          <span class="hljs-comment"># 大概率是 VIDAA_TV</span><br>adb shell getprop ro.build.description      <span class="hljs-comment"># 这里藏着 A7ND 之类的真名</span><br></code></pre></td></tr></table></figure>
+
+<h2 id="四、ADB-与主板型号：折腾的入场券"><a href="#四、ADB-与主板型号：折腾的入场券" class="headerlink" title="四、ADB 与主板型号：折腾的入场券"></a>四、ADB 与主板型号：折腾的入场券</h2><h3 id="ADB-是什么"><a href="#ADB-是什么" class="headerlink" title="ADB 是什么"></a>ADB 是什么</h3><p><strong>ADB &#x3D; Android Debug Bridge（安卓调试桥）</strong>。类比 SSH：电脑上敲命令，通过网络让电视执行，端口 5555（SSH 是 22）。它分三段工作：电脑上的客户端 → 电脑上的 server → 电视上的 adbd 守护进程。</p>
+<p>常用命令跟 SSH 敲命令一个感觉：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash">adb connect 192.168.1.20:5555              <span class="hljs-comment"># 连电视（首次要在电视弹窗点「允许」）</span><br>adb shell getprop ro.product.model         <span class="hljs-comment"># 读系统属性</span><br>adb install -r aerial-standard.apk         <span class="hljs-comment"># 装应用</span><br>adb shell pm grant ...                     <span class="hljs-comment"># 授权</span><br>adb shell dumpsys ...                      <span class="hljs-comment"># 看系统状态</span><br></code></pre></td></tr></table></figure>
+
+<h3 id="主板型号怎么判断"><a href="#主板型号怎么判断" class="headerlink" title="主板型号怎么判断"></a>主板型号怎么判断</h3><p>“主板型号”其实指电视主芯片（SoC）型号，比如 MT9653、MT9655。<strong>同一款 VIDAA 系统跑在不同芯片上，固件行为完全不同</strong>——兼容表就是按芯片分的。判断方法从易到难：</p>
+<p><strong>① 最准：连上 ADB 读系统属性</strong></p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs bash">adb shell getprop ro.board.platform        <span class="hljs-comment"># 平台代号，如 mt5877</span><br>adb shell getprop ro.hardware              <span class="hljs-comment"># 硬件名</span><br>adb shell getprop ro.build.fingerprint     <span class="hljs-comment"># 完整指纹，含芯片信息</span><br>adb shell getprop ro.product.cpu.abi       <span class="hljs-comment"># 架构 arm64-v8a 等</span><br></code></pre></td></tr></table></figure>
+
+<p><code>ro.board.platform</code> 给的通常是开发代号（如 <code>mt5877</code>），需要查一下对应哪颗芯片（mt5877 &#x3D; MT9655）。</p>
+<p><strong>② 用项目自带的一键诊断脚本</strong>：仓库里的 <code>tools/report.sh</code> 会把这些属性 + 分辨率 + 状态打包成一份 Markdown 报告，直接贴到 GitHub issue 就能让人帮你判断。</p>
+<p><strong>③ 不连 ADB 的土办法</strong>：电视「设置 → 关于&#x2F;本机信息」里翻；或搜”零售型号 + 芯片”，淘宝拆解帖和固件下载站常有。</p>
+<blockquote>
+<p>关键：<strong>开 ADB 本身就能验证一切</strong>——纠结的”85A7ND 在系统里到底报什么”，连上后 <code>getprop</code> 一秒见分晓，不用猜。</p>
+</blockquote>
+<h2 id="五、Aerial：一个”伪装成系统桌面的普通-App”"><a href="#五、Aerial：一个”伪装成系统桌面的普通-App”" class="headerlink" title="五、Aerial：一个”伪装成系统桌面的普通 App”"></a>五、Aerial：一个”伪装成系统桌面的普通 App”</h2><p>回到最初的目的。这个项目叫 <strong>Aerial</strong>，是给国产电视做的 tvOS 风格第三方桌面——去掉开机广告和推荐流，只留 App、壁纸和航拍屏保，装好后开机自动接管。</p>
+<h3 id="我的电视能用吗：大概率能-✅"><a href="#我的电视能用吗：大概率能-✅" class="headerlink" title="我的电视能用吗：大概率能 ✅"></a>我的电视能用吗：大概率能 ✅</h3><p>虽然 85A7ND 没有精确实测记录，但逐条对照条件基本都满足：</p>
+<ul>
+<li><strong>系统达标</strong>：底层 Android（JUUI 只是海信的界面皮），4GB+64GB、四核 A73 → 满足 standard 版要求（Android 5.0 以上）。</li>
+<li><strong>同门有成功案例</strong>：支持列表里海信&#x2F;Vidda 全系在列，85 寸同门 85U7Q、85E7H 都实测可用。</li>
+<li><strong>不折腾系统</strong>：不用 root、不动系统应用、随时能还原。</li>
+</ul>
+<h3 id="实现原理：三层结构"><a href="#实现原理：三层结构" class="headerlink" title="实现原理：三层结构"></a>实现原理：三层结构</h3><p>一句话：<strong>它是一个普通 Android 应用，用标准 TV API 画图、用 adb 授权的特种权限接管桌面，靠无障碍服务在国产固件上”抢”回主页键。</strong></p>
+<p><strong>① 界面为什么像 tvOS</strong>：不是用了什么苹果框架，而是纯手工自绘。作者用 Jetpack Compose 把磁贴、大时钟、毛玻璃面板一笔笔画出来，甚至把圆角、阴影、航拍视频烘焙成位图——因为电视 GPU 很弱（架构文档里第一版帧耗时 65ms，优化后 18ms）。</p>
+<p><strong>② 怎么知道装了哪些 App</strong>：就是 Android 标准的 <code>PackageManager</code>，扫所有声明了 <code>LEANBACK_LAUNCHER</code>（TV 应用）和 <code>LAUNCHER</code>（普通应用）的包，去重后生成磁贴——跟手机应用抽屉一个原理。</p>
+<p><strong>③ 为什么这么费劲地”接管”</strong>：这才是国产电视的难点。原生 Android TV 只要声明”我是桌面”，系统问你选哪个时选它就行；但国产电视按主页键时，<strong>固件直接指名道姓把”聚好看”拉起来，根本不问你</strong>。所以项目用了三招：</p>
+<ul>
+<li><code>WRITE_SECURE_SETTINGS</code> 权限（adb 授权）写海信私有属性 <code>persist.vt.use_home_pkg</code>，让主页键指向 Aerial；</li>
+<li>开一个<strong>无障碍服务</strong>盯着窗口，发现聚好看冒出来就立刻把自己切回前台（只检测窗口名，不读屏幕内容）；</li>
+<li>开一个<strong>通知监听服务</strong>，待机把第三方 App 杀掉后，系统重绑服务时顺手把自己复活。</li>
+</ul>
+<p>从 Java&#x2F;Spring 视角看，这就是”<strong>进程保活 + 事件监听 + 厂商私有协议适配</strong>“的组合拳——难怪文档里有 3000 多行针对各品牌固件的补丁。</p>
+<h3 id="三个坑要提前知道-⚠️"><a href="#三个坑要提前知道-⚠️" class="headerlink" title="三个坑要提前知道 ⚠️"></a>三个坑要提前知道 ⚠️</h3><ol>
+<li><strong>开 ADB 是门槛，海信入口很隐蔽</strong>：设置 → 声音 → 关杜比全景声 → 专业音响设置 → 声音平衡，快速交替按”确认”和”菜单”切到 M 模式，再进工厂菜单把 <code>To Fac</code> 从 U 改成 M，重启后才能在原生设置里开 USB 调试。文档特别提醒：反复改 <code>To Fac</code> 可能让 USB 失灵，得重置电视，<strong>只改一次</strong>。</li>
+<li><strong>开机多半先进聚好看</strong>：海信在 <code>boot_completed</code> 前拦截第三方进程。想开机直达要设两个私有属性，新版安装脚本会自动处理。</li>
+<li><strong>部分功能可能水土不服</strong>：信号源列表可能列不出来（固件不走 Android 标准 TvInput 框架），控制中心音量&#x2F;亮度调节也可能无效（VIDAA 走私有中间件）。</li>
+</ol>
+<h2 id="六、小结：一条完整的认知链"><a href="#六、小结：一条完整的认知链" class="headerlink" title="六、小结：一条完整的认知链"></a>六、小结：一条完整的认知链</h2><p>回看这一路，每个问题都自然引出下一个：</p>
+<p><strong>型号怎么读 → 年份怎么编码 → 电视是不是安卓 → Linux 到底是不是系统 → VIDAA 是什么 → 怎么验证型号 → ADB 怎么用 → 桌面项目怎么抢主页键</strong></p>
+<p>几个最值得记住的结论：</p>
+<ul>
+<li>📌 型号只编码尺寸、定位、年份；数字只在同系列内可比。</li>
+<li>📌 Linux 是内核，Android 和 Ubuntu 是跑在同一内核上的两套框架；Windows 对应的内核叫 NT。</li>
+<li>📌 VIDAA 是系统名，Vidda 是硬件牌子，VIDAA_TV 是系统自报的机型代号。</li>
+<li>📌 ADB 就是电视版的 SSH；<code>getprop</code> 是验证一切猜测的瑞士军刀。</li>
+<li>✅ Aerial 是个普通 App，靠 Android 开放接口 + adb 授权 + 无障碍服务在国产固件上”打游击”。</li>
+</ul>
+<p>这种”从现象往下拆到本质”的过程，比记住某个结论本身过瘾多了。下次再看到不懂的技术名词，不妨也顺着这条链追一追。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E5%AD%A6%E4%B9%A0/" class="category-chain-item">学习</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/Linux/" class="print-no-link">#Linux</a>
+      
+        <a href="/tags/Android/" class="print-no-link">#Android</a>
+      
+        <a href="/tags/%E6%99%BA%E8%83%BD%E7%94%B5%E8%A7%86/" class="print-no-link">#智能电视</a>
+      
+        <a href="/tags/Aerial/" class="print-no-link">#Aerial</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>从海信85A7ND到Aerial桌面：一次Android TV折腾入门</div>
+      <div>https://zhangzifang07.github.io/2026/12/08/hisense-85a7nd-aerial-android-tv-guide/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>zhangzifang</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月8日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/08/build-hexo-blog-automation-skill/" title="从零打造 Hexo 博客自动化技能：一次完整的 Skill 开发实战">
+                        <span class="hidden-mobile">从零打造 Hexo 博客自动化技能：一次完整的 Skill 开发实战</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://zhangzifang07.github.io" target="_blank" rel="nofollow noopener"><span>© 2026zhangzifang</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

@@ -1,0 +1,1032 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/favicon.svg">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="zhangzifang">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="完整记录一个 Hexo 博客写作技能从需求澄清、项目探查、六步创建到 v3 三轮迭代的全过程，讲透技能三级加载与门禁设计，并复盘带图实测中发现的图片引用陷阱——技能是越用越好的。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="从零打造 Hexo 博客自动化技能：一次完整的 Skill 开发实战">
+<meta property="og:url" content="https://zhangzifang07.github.io/2026/12/08/build-hexo-blog-automation-skill/index.html">
+<meta property="og:site_name" content="Zhang的个人博客">
+<meta property="og:description" content="完整记录一个 Hexo 博客写作技能从需求澄清、项目探查、六步创建到 v3 三轮迭代的全过程，讲透技能三级加载与门禁设计，并复盘带图实测中发现的图片引用陷阱——技能是越用越好的。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://zhangzifang07.github.io/2026/12/08/build-hexo-blog-automation-skill/hexo-blog-writer-skill-card.png">
+<meta property="article:published_time" content="2026-12-08T08:21:06.000Z">
+<meta property="article:modified_time" content="2026-12-08T09:14:37.786Z">
+<meta property="article:author" content="zhangzifang">
+<meta property="article:tag" content="Hexo">
+<meta property="article:tag" content="Skill">
+<meta property="article:tag" content="WorkBuddy">
+<meta property="article:tag" content="自动化">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zhangzifang07.github.io/2026/12/08/build-hexo-blog-automation-skill/hexo-blog-writer-skill-card.png">
+  
+  
+  
+  <title>从零打造 Hexo 博客自动化技能：一次完整的 Skill 开发实战 - Zhang的个人博客</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="/css/custom.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"zhangzifang07.github.io","root":"/","version":"1.9.9","typing":{"enable":false,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 40vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Zhang的个人博客</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>文章</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>文章</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/morning-lake.webp') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.2)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle">从零打造 Hexo 博客自动化技能：一次完整的 Skill 开发实战</span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-08 16:21" pubdate>
+          2026-12-08
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          4.2k 字
+        
+      </span>
+    
+
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">从零打造 Hexo 博客自动化技能：一次完整的 Skill 开发实战</h1>
+            
+              <p id="updated-time" class="note note-info" style="">
+                
+                  
+                    本文最后更新于 2026-12-08
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body">
+                
+                <p>这篇记录一件挺有意思的事：把”用自然语言写一篇符合我博客规矩的文章，并且在我点头后才推到 GitHub”这件事，做成一个可以反复使用的技能。</p>
+<p>更重要的是——<strong>这篇文章本身就是那个技能生成的</strong>。所以这既是一篇教程，也是一次实测。</p>
+<p>先上一张技能概括图，一眼看清它长什么样：</p>
+<img src="/2026/12/08/build-hexo-blog-automation-skill/hexo-blog-writer-skill-card.png" srcset="/img/loading.gif" lazyload class="" title="hexo-blog-writer 技能概括">
+
+<h2 id="一、先把需求说清楚：从四句大白话开始"><a href="#一、先把需求说清楚：从四句大白话开始" class="headerlink" title="一、先把需求说清楚：从四句大白话开始"></a>一、先把需求说清楚：从四句大白话开始</h2><p>做任何技能之前，最忌讳一上来就写代码。第一步只有一个目标：<strong>把”用户会怎么说”变成几个具体的句子。</strong></p>
+<p>我给的四句需求是这样：</p>
+<ol>
+<li>技能要能触发，触发后生成符合 Hexo 框架的博客内容；</li>
+<li>缺信息时必须问，不许瞎猜；</li>
+<li>触发语句类似”帮我添加一篇笔记到我的博客”，重点是”博客”；</li>
+<li>添加后先不推 GitHub，需要我同意才能推。</li>
+</ol>
+<p>这四句话看着随意，其实已经把技能的骨架定死了。它们分别对应：</p>
+<table>
+<thead>
+<tr>
+<th>大白话</th>
+<th>落到技能的哪一部分</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>帮我添加一篇笔记到博客</td>
+<td><code>description</code>（触发开关）</td>
+</tr>
+<tr>
+<td>生成 Hexo 框架内容</td>
+<td><code>assets/</code> 文章模板</td>
+</tr>
+<tr>
+<td>缺信息就问，不要猜</td>
+<td>SKILL.md 必问清单</td>
+</tr>
+<tr>
+<td>同意后才推送</td>
+<td>两段式流程 + 门禁</td>
+</tr>
+</tbody></table>
+<p>📌 <strong>教学点</strong>：<code>description</code> 是整套机制里最关键的一句话——它是常驻上下文的唯一部分，决定技能”何时被唤醒”。写得含糊，技能永远不触发；写得精准，你一开口它就就位。所以需求澄清阶段要特别抠它。</p>
+<h2 id="二、理解原理：技能到底是什么"><a href="#二、理解原理：技能到底是什么" class="headerlink" title="二、理解原理：技能到底是什么"></a>二、理解原理：技能到底是什么</h2><p>一句话：<strong>技能不是程序，是给”另一个 WorkBuddy”写的入职手册。</strong></p>
+<p>凡是模型本身不知道、但你的场景需要的东西——固定流程、项目约定、模板、命令——都打包进去。下次遇到相关任务，它自动翻开这份手册照着做。</p>
+<p>一个技能就是一个目录：</p>
+<figure class="highlight nix"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs nix">skill-name<span class="hljs-symbol">/</span><br>├── SKILL.md              <span class="hljs-comment"># 必需，核心说明书</span><br>├── scripts<span class="hljs-symbol">/</span>              <span class="hljs-comment"># 可选，可执行脚本（手）</span><br>├── references<span class="hljs-symbol">/</span>           <span class="hljs-comment"># 可选，按需加载的文档（参考书）</span><br>└── assets<span class="hljs-symbol">/</span>               <span class="hljs-comment"># 可选，输出用模板（素材）</span><br></code></pre></td></tr></table></figure>
+
+<p>这里最精妙的设计叫<strong>渐进式披露（三级加载）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>内容</th>
+<th>何时进入”大脑”</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第 1 级</td>
+<td><code>name</code> + <code>description</code></td>
+<td>永远在上下文里（~100 词）</td>
+</tr>
+<tr>
+<td>第 2 级</td>
+<td>SKILL.md 正文</td>
+<td>技能被触发时加载（&lt;5k 词）</td>
+</tr>
+<tr>
+<td>第 3 级</td>
+<td>scripts &#x2F; references &#x2F; assets</td>
+<td>用到才读，脚本可直接执行</td>
+</tr>
+</tbody></table>
+<p>好处很直接：上下文窗口有限，不可能把所有知识一次性塞进去。技能包理论上可以无限大，但每次只加载需要的部分。</p>
+<h2 id="三、六步路线：不跳步地建技能"><a href="#三、六步路线：不跳步地建技能" class="headerlink" title="三、六步路线：不跳步地建技能"></a>三、六步路线：不跳步地建技能</h2><p>官方创建流程是六步，我把它当成六节课，每步讲完、确认，再走下一步：</p>
+<ol>
+<li><strong>理解用例</strong> —— 用具体例子说清”用户会怎么说”</li>
+<li><strong>规划内容</strong> —— 决定要不要脚本 &#x2F; 参考 &#x2F; 模板</li>
+<li><strong>初始化</strong> —— 第一次真正写文件，生成骨架目录</li>
+<li><strong>编辑</strong> —— 写 SKILL.md 与资源文件</li>
+<li><strong>打包</strong> —— 自动校验后生成可分发 zip</li>
+<li><strong>迭代</strong> —— 真实使用后修正</li>
+</ol>
+<p>⚠️ 我给自己定了个铁律：<strong>在你明确说”开始建”之前，一个文件都不写。</strong> 前两步纯讨论，第三步才碰磁盘。</p>
+<h2 id="四、只读探查：让项目自己说话"><a href="#四、只读探查：让项目自己说话" class="headerlink" title="四、只读探查：让项目自己说话"></a>四、只读探查：让项目自己说话</h2><p>到了规划阶段，与其追着你问，不如先读一遍你的博客项目。全程只读——<code>ls</code>、<code>git remote</code>、读配置、看现有文章。</p>
+<p>读出来的关键事实：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>判断结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hexo 版本 &#x2F; 主题</td>
+<td>Hexo 8.1.2 + Fluid</td>
+</tr>
+<tr>
+<td>文章目录</td>
+<td><code>source/_posts/</code>，平铺不分年份</td>
+</tr>
+<tr>
+<td>front-matter 字段</td>
+<td>title &#x2F; date &#x2F; permalink &#x2F; tags &#x2F; categories &#x2F; excerpt</td>
+</tr>
+<tr>
+<td>date 格式</td>
+<td><code>YYYY-MM-DD HH:mm:ss</code></td>
+</tr>
+<tr>
+<td>远程仓库</td>
+<td><code>git@github.com:zhangzifang07/zhangzifang07.github.io.git</code></td>
+</tr>
+<tr>
+<td>当前分支</td>
+<td><code>hexo</code>（源码分支）</td>
+</tr>
+</tbody></table>
+<p>最关键的发现是<strong>部署机制</strong>：README 里同时出现了 <code>hexo deploy</code> 和”git push 自动部署”两种说法，看着矛盾。读 <code>.github/workflows/deploy.yml</code> 后真相大白——仓库是双分支设计：</p>
+<figure class="highlight xl"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs xl">本地 <span class="hljs-function"><span class="hljs-title">hexo</span> 分支 --git push--&gt;</span> 远程 <span class="hljs-function"><span class="hljs-title">hexo</span> 分支 --触发--&gt;</span> GitHub Actions<br>     --<span class="hljs-function"><span class="hljs-title">hexo</span> generate--&gt;</span> 远程 <span class="hljs-function"><span class="hljs-title">main</span> 分支 --&gt;</span> GitHub Pages 上线<br></code></pre></td></tr></table></figure>
+
+<p>所以”推 GitHub”实际就是 <code>git add → commit → push</code> 到 <code>hexo</code> 分支，<strong>不需要手动 <code>hexo deploy</code></strong>，Actions 接管构建。这一条如果搞错，技能会做出多余动作。</p>
+<p>📌 <strong>教学点</strong>：能读文件解决的，就别问人。这既减少打扰，也避免把错误假设写进技能。</p>
+<h2 id="五、设计说明书：把口语翻译成规则"><a href="#五、设计说明书：把口语翻译成规则" class="headerlink" title="五、设计说明书：把口语翻译成规则"></a>五、设计说明书：把口语翻译成规则</h2><p>探查完还是有几件事代码里读不出来，只能问你。问了四个：</p>
+<ol>
+<li>permalink 怎么处理 → <strong>翻译成英文</strong></li>
+<li>excerpt 怎么来 → <strong>自动提炼</strong></li>
+<li>tags &#x2F; categories → <strong>自由新建</strong></li>
+<li>怎么算”同意推送” → <strong>每次问，我答”是”才动手</strong></li>
+</ol>
+<p>后来你又补了一条：分类可选询问。</p>
+<p>把这些答案固化成规则，就得到技能的灵魂：</p>
+<ul>
+<li><strong>必问清单</strong>：只有标题和正文两项必问；分类可选询问；日期、permalink、excerpt、tags 全部自动推断。</li>
+<li><strong>决策规则</strong>：permalink 英文 slug、excerpt 自动摘要、tags 自由新建、分类优先用你指定的。</li>
+<li><strong>两段式门禁</strong>：写文章和推 GitHub 硬性拆成两段，没有明确的”是”，绝不 push。</li>
+</ul>
+<p>💡 <strong>教学点</strong>：分类那一项引入了”两级策略”——<strong>先问、后兜底</strong>。你指定了就用你的，你说”随便”就自动提炼。这比”必问”友好，比”纯自动”可控。</p>
+<h2 id="六、动手建：骨架-填充-校验"><a href="#六、动手建：骨架-填充-校验" class="headerlink" title="六、动手建：骨架 + 填充 + 校验"></a>六、动手建：骨架 + 填充 + 校验</h2><p>授权后，第一步是跑官方的初始化脚本：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">python3 init_skill.py hexo-blog-writer --path ~/.workbuddy/skills<br></code></pre></td></tr></table></figure>
+
+<p>它生成四个文件：<code>SKILL.md</code> 和三个目录各一个示例占位文件。注意，模板里 <code>description</code> 是 <code>[TODO: ...]</code> ——<strong>此刻技能是”死”的</strong>，WorkBuddy 看不懂它该何时触发。</p>
+<p>填充阶段做了三件事：</p>
+<ol>
+<li>重写 <code>SKILL.md</code>：填入触发规则、项目上下文、五步流程、门禁；补上模板缺失的 <code>agent_created: true</code>（没这个字段以后没法修改或删除技能）。</li>
+<li>把 <code>references/api_reference.md</code> 换成 <code>blog-conventions.md</code> —— 从你项目里实读的 front-matter 约定和真实范例。</li>
+<li>把 <code>assets/example_asset.txt</code> 换成 <code>post-template.md</code> —— 文章骨架。</li>
+</ol>
+<p>删掉不需要的 <code>scripts/example.py</code>，跑官方校验：</p>
+<figure class="highlight pgsql"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs pgsql">Skill <span class="hljs-keyword">is</span> <span class="hljs-keyword">valid</span>!<br></code></pre></td></tr></table></figure>
+
+<p>✅ 到这里，技能已经”活”了。</p>
+<h2 id="七、实测：门禁是真正的考验"><a href="#七、实测：门禁是真正的考验" class="headerlink" title="七、实测：门禁是真正的考验"></a>七、实测：门禁是真正的考验</h2><p>技能建好，最关键的问题是：<strong>规则写得够不够严实？</strong> 光看代码没用，得跑一遍。</p>
+<p>于是有了这篇文章——它同时是实测素材。实测严格按 SKILL.md 走：</p>
+<ul>
+<li><strong>Step 1</strong>：问标题（必问，不猜）、问分类（可选）—— 就是你看到的开头那两句确认；</li>
+<li><strong>Step 2</strong>：自动推断 front-matter —— 本文开头的那块 YAML；</li>
+<li><strong>Step 3</strong>：生成文章，写入 <code>source/_posts/</code>；</li>
+<li><strong>Step 4</strong>：⚠️ <strong>停下，问你”是否推送”</strong> —— 这才是门禁的核心考验。</li>
+</ul>
+<p>⚠️ <strong>门禁是硬编码的规则</strong>：没有得到明确的”是”，绝不 push。它把”写文章”和”上线”彻底隔开，是防止半成品上线的最后一道锁。</p>
+<h2 id="八、迭代：好技能是改出来的"><a href="#八、迭代：好技能是改出来的" class="headerlink" title="八、迭代：好技能是改出来的"></a>八、迭代：好技能是改出来的</h2><p>实测跑通后，我用技能的视角把 SKILL.md 通读了一遍，又找出了几个隐藏缺陷。<strong>这一轮才是真正拉开差距的地方</strong>——v1 能用，但还不够稳。</p>
+<p>于是连着改了两版：</p>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>修的问题</th>
+<th>为什么要修</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>v2</strong></td>
+<td><code>git add -A</code> → 只 add 目标文件</td>
+<td>原来会把工作区里所有改动一起提交。哪天有未提交的 E10 代码，发篇博客就顺手带走了</td>
+</tr>
+<tr>
+<td>v2</td>
+<td>文件名清洗（<code>/\:*?&quot;&lt;&gt;|</code> → 空格）</td>
+<td>标题里有 <code>/</code> 会直接创建子目录导致写文件失败</td>
+</tr>
+<tr>
+<td>v2</td>
+<td>E10 内容先查证</td>
+<td>技能本身不懂 E10，写技术分享有编造风险，要求动笔前查 <code>e10-data-dictionary</code> 等技能</td>
+</tr>
+<tr>
+<td>v2</td>
+<td>slug 词表 + tags 复用</td>
+<td>permalink 翻译风格统一，标签不碎片化</td>
+</tr>
+<tr>
+<td><strong>v3</strong></td>
+<td>同名文章撞击检查</td>
+<td>覆盖已写好的文章是数据丢失风险，必须先停下询问</td>
+</tr>
+<tr>
+<td>v3</td>
+<td>push 中断恢复流程</td>
+<td>亲历过”commit 成功、push 没执行”，要教会技能查 <code>origin/hexo...hexo</code> 差异再补推</td>
+</tr>
+<tr>
+<td>v3</td>
+<td>解开规则矛盾 + 资源目录</td>
+<td>v2 里两条安全规则互相打架；同时补上 <code>post_asset_folder</code> 配图处理</td>
+</tr>
+</tbody></table>
+<p>📌 <strong>最值钱的教学点</strong>：v3 修的那个”规则矛盾”是我自己 v2 时引入的——当时把安全检查写成”工作区只能有新文章这一个改动，否则 STOP”，同时又写”精确 add、不用 <code>git add -A</code>“。这两条打架：既然精确 add 了目标文件，其他改动根本进不了 commit，凭什么还 STOP？<strong>这就是典型的”修 bug 引入新 bug”</strong>，静态审查时问一句”两条规则同时成立会怎样”才能发现。</p>
+<p>这张概括图里标注的”v3 三道安全防线”，就是这三轮迭代攒下来的。</p>
+<h2 id="九、收获与下一步"><a href="#九、收获与下一步" class="headerlink" title="九、收获与下一步"></a>九、收获与下一步</h2><p>回看整个过程，真正值钱的不是那个技能文件，而是三条设计原则：</p>
+<ol>
+<li><strong>需求先于实现</strong> —— 四句大白话聊透了，后面几乎没返工。</li>
+<li><strong>渐进式披露</strong> —— 常驻的只有触发词，知识按需加载，上下文不浪费。</li>
+<li><strong>门禁要硬</strong> —— 涉及外部副作用（推送、发布）的动作，必须人工确认，不做”善意的猜测”。</li>
+<li><strong>迭代不能省</strong> —— 技能是越用越好的，静态读代码看不出”规则矛盾”，真跑一遍才暴露。</li>
+</ol>
+<p>这次还顺手验证了一件事：<strong>带图片的文章也能正常生成</strong>，而且踩了个坑。</p>
+<p>本文开头那张概括图放在同名资源目录里。v3 的技能规则原本写的是标准 Markdown 写法 <code>![](文件夹名/图.png)</code>，实测却发现会裂图——这个博客的文章标题带空格，<code>![]()</code> 要么被当成纯文本，要么生成的 <code>src</code> 指向不存在的路径。翻出已经上线、图片正常的旧文章才找到答案：<strong>这个博客真正的图片方案是 <code>&#123;% asset_img &quot;图.png&quot; 说明 %&#125;</code> 标签</strong>，搭建步骤那篇里早写过”不建议依赖复杂相对路径”。</p>
+<p>所以顺手又给技能补了一条规则：写这个博客的配图，用 <code>asset_img</code> 标签，不用 <code>![]()</code>。又一次印证——<strong>技能规则对不对，只有真跑一遍才知道</strong>。</p>
+<p>下一步是把技能打包成 zip 备份或分发——官方六步的最后一块拼图。到那时，从”想清楚”到”能跑通”再到”可交付”，闭环就完整了。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/AI-%E5%AE%9E%E8%B7%B5/" class="category-chain-item">AI 实践</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/Hexo/" class="print-no-link">#Hexo</a>
+      
+        <a href="/tags/WorkBuddy/" class="print-no-link">#WorkBuddy</a>
+      
+        <a href="/tags/Skill/" class="print-no-link">#Skill</a>
+      
+        <a href="/tags/%E8%87%AA%E5%8A%A8%E5%8C%96/" class="print-no-link">#自动化</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>从零打造 Hexo 博客自动化技能：一次完整的 Skill 开发实战</div>
+      <div>https://zhangzifang07.github.io/2026/12/08/build-hexo-blog-automation-skill/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>zhangzifang</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月8日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2026/12/08/hisense-85a7nd-aerial-android-tv-guide/" title="从海信85A7ND到Aerial桌面：一次Android TV折腾入门">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">从海信85A7ND到Aerial桌面：一次Android TV折腾入门</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/10/13/MAC%E4%BD%BF%E7%94%A8%E7%9B%B8%E5%85%B3/" title="Mac 使用笔记：Safari 快捷键与常用操作">
+                        <span class="hidden-mobile">Mac 使用笔记：Safari 快捷键与常用操作</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://zhangzifang07.github.io" target="_blank" rel="nofollow noopener"><span>© 2026zhangzifang</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
