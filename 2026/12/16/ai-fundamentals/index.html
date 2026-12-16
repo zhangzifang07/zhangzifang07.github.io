@@ -1,0 +1,1404 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/favicon.svg">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="zhangzifang">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="从“今天要带伞吗？”这个问题出发，结合配图和开发示例，讲清大语言模型、上下文、工具调用和检索增强生成等 16 个 AI 基础概念。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI基础的相关概念">
+<meta property="og:url" content="https://zhangzifang07.github.io/2026/12/16/ai-fundamentals/index.html">
+<meta property="og:site_name" content="Zhang的个人博客">
+<meta property="og:description" content="从“今天要带伞吗？”这个问题出发，结合配图和开发示例，讲清大语言模型、上下文、工具调用和检索增强生成等 16 个 AI 基础概念。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://zhangzifang07.github.io/2026/12/16/ai-fundamentals/AI%E5%9F%BA%E7%A1%80-01-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E4%B8%8E%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B.png">
+<meta property="og:image" content="https://zhangzifang07.github.io/2026/12/16/ai-fundamentals/AI%E5%9F%BA%E7%A1%80-02-%E6%96%87%E5%AD%97%E5%92%8C%E8%AF%8D%E5%85%83%E7%BC%96%E5%8F%B7.png">
+<meta property="og:image" content="https://zhangzifang07.github.io/2026/12/16/ai-fundamentals/AI%E5%9F%BA%E7%A1%80-03-%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3.png">
+<meta property="og:image" content="https://zhangzifang07.github.io/2026/12/16/ai-fundamentals/AI%E5%9F%BA%E7%A1%80-05-%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8.png">
+<meta property="og:image" content="https://zhangzifang07.github.io/2026/12/16/ai-fundamentals/AI%E5%9F%BA%E7%A1%80-06-%E5%BA%94%E7%94%A8%E4%B8%8E%E6%9C%8D%E5%8A%A1.png">
+<meta property="og:image" content="https://zhangzifang07.github.io/2026/12/16/ai-fundamentals/AI%E5%9F%BA%E7%A1%80-11-%E5%B7%A5%E4%BD%9C%E6%B5%81%E4%B8%8E%E6%99%BA%E8%83%BD%E4%BD%93.png">
+<meta property="og:image" content="https://zhangzifang07.github.io/2026/12/16/ai-fundamentals/AI%E5%9F%BA%E7%A1%80-12-%E5%90%91%E9%87%8F%E7%9B%B8%E4%BC%BC%E5%BA%A6.png">
+<meta property="og:image" content="https://zhangzifang07.github.io/2026/12/16/ai-fundamentals/AI%E5%9F%BA%E7%A1%80-13-%E4%BB%8E%E7%AC%94%E8%AE%B0%E4%B8%AD%E6%89%BE%E7%AD%94%E6%A1%88.png">
+<meta property="og:image" content="https://zhangzifang07.github.io/2026/12/16/ai-fundamentals/AI%E5%9F%BA%E7%A1%80-15-%E9%87%87%E6%A0%B7%E6%B8%A9%E5%BA%A6.png">
+<meta property="article:published_time" content="2026-12-16T03:10:38.000Z">
+<meta property="article:modified_time" content="2026-12-16T03:12:57.677Z">
+<meta property="article:author" content="zhangzifang">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="Agent">
+<meta property="article:tag" content="RAG">
+<meta property="article:tag" content="大语言模型">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zhangzifang07.github.io/2026/12/16/ai-fundamentals/AI%E5%9F%BA%E7%A1%80-01-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E4%B8%8E%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B.png">
+  
+  
+  
+  <title>AI基础的相关概念 - Zhang的个人博客</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="/css/custom.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"zhangzifang07.github.io","root":"/","version":"1.9.9","typing":{"enable":false,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 40vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Zhang的个人博客</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>文章</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>首页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>文章</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>分类</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/morning-lake.webp') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.2)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle">AI基础的相关概念</span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-16 11:10" pubdate>
+          2026-12-16
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          10k 字
+        
+      </span>
+    
+
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">AI基础的相关概念</h1>
+            
+              <p id="updated-time" class="note note-info" style="">
+                
+                  
+                    本文最后更新于 2026-12-16
+                  
+                
+              </p>
+            
+            
+              <div class="markdown-body">
+                
+                <p>早上出门前，我问 AI 一句“今天要带伞吗？”它可能给出三种回答。</p>
+<ul>
+<li>“你在哪座城市？” 这时还缺少地点。</li>
+<li>“上海下午有小雨，建议带伞。” 这句需要当地的天气预报作依据。</li>
+<li>“带上雨伞，别忘了手机和钥匙。” 这句听起来很符合我的出门习惯。</li>
+</ul>
+<p>读到第三句时，可以先想一想，<strong>它真的查过天气吗？它从哪里知道我的习惯？</strong> 光看回答，我们还无法确定。弄清这些信息是从哪里来的，就能理解一个 AI 应用怎样工作。</p>
+<blockquote>
+<p><strong>先分清模型和应用</strong></p>
+<p><strong>语言模型</strong>根据收到的内容组织回答，也能提出“查一下天气”这样的请求。<strong>AI 应用</strong>是我们实际使用的软件，负责把问题交给模型、连接天气服务，再把查询结果送回来。即使两个应用使用同一个模型，能做的事也可能不同。</p>
+</blockquote>
+<p>第一次读，跟着前八节的出门故事往下看就好。带有“开发示例”的折叠框留给想看代码的读者，跳过也不影响理解。</p>
+<table>
+<thead>
+<tr>
+<th>想弄明白的问题</th>
+<th>对应章节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>模型怎样生成文字？为什么同一句话会得到不同回答？</td>
+<td><a href="#1%E3%80%81LLM-%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B">大语言模型</a> · <a href="#2%E3%80%81Token-%E8%AF%8D%E5%85%83">词元</a> · <a href="#15%E3%80%81Temperature-%E9%87%87%E6%A0%B7%E6%B8%A9%E5%BA%A6">采样温度</a></td>
+</tr>
+<tr>
+<td>它能看到什么？为什么有时会忘事，甚至编造答案？</td>
+<td><a href="#3%E3%80%81Context-%E4%B8%8A%E4%B8%8B%E6%96%87">上下文</a> · <a href="#4%E3%80%81Prompt-%E6%8F%90%E7%A4%BA%E8%AF%8D">提示词</a> · <a href="#9%E3%80%81Hallucination-%E5%B9%BB%E8%A7%89">幻觉</a> · <a href="#10%E3%80%81Memory-%E8%AE%B0%E5%BF%86">记忆</a></td>
+</tr>
+<tr>
+<td>它怎样查天气、读文件、运行测试？</td>
+<td><a href="#5%E3%80%81Tool-%E5%B7%A5%E5%85%B7">工具</a> · <a href="#6%E3%80%81MCP-%E6%A8%A1%E5%9E%8B%E4%B8%8A%E4%B8%8B%E6%96%87%E5%8D%8F%E8%AE%AE">MCP</a></td>
+</tr>
+<tr>
+<td>谁决定下一步做什么？怎样复用一套做法？</td>
+<td><a href="#7%E3%80%81Agent-%E6%99%BA%E8%83%BD%E4%BD%93">智能体</a> · <a href="#8%E3%80%81Agent-Skill-%E6%99%BA%E8%83%BD%E4%BD%93%E6%8A%80%E8%83%BD">技能</a> · <a href="#11%E3%80%81Workflow-%E5%B7%A5%E4%BD%9C%E6%B5%81">工作流</a></td>
+</tr>
+<tr>
+<td>怎样让 AI 用我的笔记回答问题？需要重新训练吗？</td>
+<td><a href="#12%E3%80%81Embedding-%E5%90%91%E9%87%8F%E8%A1%A8%E7%A4%BA">向量表示</a> · <a href="#13%E3%80%81RAG-%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA%E7%94%9F%E6%88%90">RAG</a> · <a href="#14%E3%80%81Vector-Database-%E5%90%91%E9%87%8F%E6%95%B0%E6%8D%AE%E5%BA%93">向量数据库</a> · <a href="#16%E3%80%81Fine-tuning-%E5%BE%AE%E8%B0%83">微调</a></td>
+</tr>
+</tbody></table>
+<h2 id="1、LLM-大语言模型"><a href="#1、LLM-大语言模型" class="headerlink" title="1、LLM 大语言模型"></a>1、LLM 大语言模型</h2><p>手机能认出照片中的猫，地图能规划路线，聊天助手能写出一封请假邮件。这些都是<strong>人工智能（AI，Artificial Intelligence）<strong>的应用。写邮件时，软件可以借助</strong>大语言模型（LLM，Large Language Model）</strong>。它从大量文本等数据中学习语言规律，能根据输入生成文字。</p>
+<img src="/2026/12/16/ai-fundamentals/AI%E5%9F%BA%E7%A1%80-01-%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E4%B8%8E%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B.png" srcset="/img/loading.gif" lazyload class="" title="从外到内依次为人工智能、机器学习、深度学习和大语言模型">
+
+<p>从外往里读这张图。**机器学习（Machine Learning）**让计算机从例子中找规律，例如根据多年的天气记录预测降雨。**深度学习（Deep Learning）**是机器学习的一种做法，借助多层神经网络逐层处理信息。现在常用的大语言模型就采用了这种做法。</p>
+<h3 id="模型怎样生成一句话？"><a href="#模型怎样生成一句话？" class="headerlink" title="模型怎样生成一句话？"></a>模型怎样生成一句话？</h3><p>试着接下去说“外面下雨了，出门记得带……”你可能会想到雨伞，也可能想到雨衣。常见的生成式语言模型会计算各种接法的概率，生成程序从中选出一个片段，再把它接到前文后面，继续预测。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs text">外面下雨了，出门记得带       →  雨<br>外面下雨了，出门记得带雨     →  伞<br>外面下雨了，出门记得带雨伞   →  。<br></code></pre></td></tr></table></figure>
+
+<p>上面为了演示按字拆开。实际预测的基本单位叫 <strong>Token（词元）</strong>，下一节会讲。这里还有一个容易忽略的区别。模型学过“下雨时带伞”这个常识，至于上海今天下午会不会下雨，还得看当地的预报。</p>
+<h3 id="模型怎样学会这些规律？"><a href="#模型怎样学会这些规律？" class="headerlink" title="模型怎样学会这些规律？"></a>模型怎样学会这些规律？</h3><p>训练时，模型会反复尝试预测。预测结果与训练样本有差距时，训练程序就会调整模型内部的大量数值。这些数值叫<strong>参数</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>过程</th>
+<th>做了什么</th>
+<th>用下雨举例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>预训练（Pre-training）</td>
+<td>在大量数据上反复预测，根据预测误差调整模型参数</td>
+<td>从许多句子中学到“下雨”和“带伞”常一起出现</td>
+</tr>
+<tr>
+<td>微调（Fine-tuning）</td>
+<td>用更有针对性的数据继续训练已有模型</td>
+<td>用示范问答训练模型在缺少地点时先追问</td>
+</tr>
+<tr>
+<td>推理（Inference）</td>
+<td>用训练好的模型处理当前输入，产生输出</td>
+<td>根据“上海下午有雨”生成带伞建议</td>
+</tr>
+</tbody></table>
+<p>日常聊天主要用到推理。这里的“推理”泛指用训练好的模型处理新输入，包括翻译和续写。你刚说的话能影响这一次回答，通常不会立刻改变模型的参数。</p>
+<h2 id="2、Token-词元"><a href="#2、Token-词元" class="headerlink" title="2、Token 词元"></a>2、Token 词元</h2><p>“程序员”明明是三个汉字，为什么有时只算两个 Token？</p>
+<p>模型处理文字时，会先用**分词器（Tokenizer）**把文字切成小片段。每个片段叫一个 <strong>Token（词元）</strong>，在这套分词规则的词表里有自己的编号，叫 <strong>Token ID</strong>。可以把它想成图书馆里每本书对应的编号。</p>
+<img src="/2026/12/16/ai-fundamentals/AI%E5%9F%BA%E7%A1%80-02-%E6%96%87%E5%AD%97%E5%92%8C%E8%AF%8D%E5%85%83%E7%BC%96%E5%8F%B7.png" srcset="/img/loading.gif" lazyload class="" title="分词示意：程序员可以切成程序和员，分别对应两个编号">
+
+<p>图里的“程序”和“员”各占一个词元。换一种分词规则，切法和编号都可能改变。一个词元可以包含几个字、空格或标点，一个汉字也可能被拆成多个词元。</p>
+<p><strong>为什么要关心词元数量？</strong> 模型一次能读多少内容、还能写多长的回答，通常都用词元来衡量。很多按用量收费的模型服务也会分别计算输入和输出的词元数。</p>
+<h3 id="数字编号怎样变成回答？"><a href="#数字编号怎样变成回答？" class="headerlink" title="数字编号怎样变成回答？"></a>数字编号怎样变成回答？</h3><p>两个编号挨得近，并不说明两个片段的意思也相近。模型会为每个编号查出一组初始数值，再结合它在句子里的位置和前文，计算接下来可能出现什么。这组数值叫<strong>向量</strong>，见 <a href="#12%E3%80%81Embedding-%E5%90%91%E9%87%8F%E8%A1%A8%E7%A4%BA">第 12 节</a>。</p>
+<blockquote>
+<p>我把雨伞从背包里拿了出来，因为它还在滴水。</p>
+</blockquote>
+<p>这里的“它”更可能指什么？要回答这个问题，需要联系“雨伞”“背包”和“滴水”几个词。</p>
+<p>常见的模型架构 <strong>Transformer</strong> 里有一种计算方法叫<strong>注意力机制（Attention）</strong>。它能让模型处理某个位置时，给其他位置的信息分配不同的权重，从而利用上下文。上面的句子说明了为什么需要联系前文，模型也可能判断错。</p>
+<details>
+<summary>进阶阅读 · 从词元编号到下一次预测</summary>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs text">文字 → 分词 → Token ID → 查表得到每个 Token 的初始向量<br>                              ↓<br>             Transformer 结合位置和前文计算<br>                              ↓<br>           得到下一个 Token 的概率分布 → 选出一个 Token<br>                              ↓<br>              接回前文，重复生成，直到满足停止条件<br></code></pre></td></tr></table></figure>
+
+</details>
+
+<h2 id="3、Context-上下文"><a href="#3、Context-上下文" class="headerlink" title="3、Context 上下文"></a>3、Context 上下文</h2><p>想象一下，你只听到朋友说“那我出门要带伞吗？”如果你还听到了前一句“我今天在上海”，就知道应该查哪儿的天气了。</p>
+<p><strong>上下文（Context）是模型这次回答时实际能看到的内容。</strong> 除了你刚问的问题，它还可能包括应用选入的聊天记录、指令、文档片段、可用工具的说明和查询结果。生成回答时，已经写出的内容也会影响接下来写什么。</p>
+<h3 id="Context-Window-上下文窗口"><a href="#Context-Window-上下文窗口" class="headerlink" title="Context Window 上下文窗口"></a>Context Window 上下文窗口</h3><p>可以把上下文想成摊在桌面上的资料，把上下文窗口想成桌面的大小。桌上要放下已有资料，也要给接下来写的回答留位置。</p>
+<img src="/2026/12/16/ai-fundamentals/AI%E5%9F%BA%E7%A1%80-03-%E4%B8%8A%E4%B8%8B%E6%96%87%E7%AA%97%E5%8F%A3.png" srcset="/img/loading.gif" lazyload class="" title="窗口容量固定时，输入从四千个词元增加到六千个，剩余空间从四千减到两千">
+
+<p>上图假设输入和生成共用 8,000 个词元的空间。输入占了 6,000 个，就最多剩下 2,000 个。实际可见的回答可能更短，因为模型还可能有单独的输出上限，部分模型的内部推理也会占空间。</p>
+<p><strong>为什么我能往上翻到的消息，AI 却像没看见？</strong> 对话太长时，应用可能只保留早期消息的摘要，或省去其中一些内容。保存了哪些信息，和这次拿出来了哪些信息，是两个问题。见 <a href="#10%E3%80%81Memory-%E8%AE%B0%E5%BF%86">第 10 节</a>。</p>
+<h2 id="4、Prompt-提示词"><a href="#4、Prompt-提示词" class="headerlink" title="4、Prompt 提示词"></a>4、Prompt 提示词</h2><p>同样是问出门要带什么，下面两种问法给了模型不同的线索。</p>
+<blockquote>
+<p><strong>简单问法</strong>　今天出门带什么？</p>
+<p><strong>更具体的问法</strong>　我今天下午在上海步行两小时，背包很小。请先查天气，再列出最需要带的三样东西，每样用一句话说明理由。如果查不到天气，请告诉我。</p>
+</blockquote>
+<p>为了引导模型完成任务，我们给出的指令、问题、背景、示例和格式要求等，合起来可以叫作<strong>提示词（Prompt）</strong>。上面的第二种问法交代了<strong>场景、任务、限制和输出要求</strong>，也说明了信息不足时怎么办。</p>
+<p><strong>提示词和上下文怎样区分？</strong> 我写的整段话是用户提示词，也在上下文里。如果应用查到“下午有小雨”，这条新信息也会加入下一次调用的上下文。谈提示词时，我们关注怎样把要求说清楚。谈上下文时，我们关注模型手上有哪些信息。</p>
+<h3 id="除了我，还有谁能给模型提要求？"><a href="#除了我，还有谁能给模型提要求？" class="headerlink" title="除了我，还有谁能给模型提要求？"></a>除了我，还有谁能给模型提要求？</h3><p>有些应用会事先设定回答规则。例如数学辅导应用可以要求模型先引导学生尝试，再公布答案。于是同样问“3 加 5 等于几”，它可能先问“手里有 3 个苹果，又拿到 5 个，现在一共有几个？”</p>
+<details>
+<summary>开发示例 · 消息角色和 Java 排错提示词</summary>
+
+<table>
+<thead>
+<tr>
+<th>常见消息角色</th>
+<th>用途</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>System 系统消息</td>
+<td>设定整体行为和规则</td>
+<td>你是帮助初学者理解编程的助手。</td>
+</tr>
+<tr>
+<td>Developer 开发者消息</td>
+<td>设定应用的业务要求</td>
+<td>讲解错误时先定位出错语句，再解释原因。</td>
+</tr>
+<tr>
+<td>User 用户消息</td>
+<td>提出这一次的具体任务</td>
+<td>帮我看看这段 Java 代码为什么报空指针。</td>
+</tr>
+</tbody></table>
+<p>不同平台支持的角色和命名有差异。在区分这三种角色并按层级处理指令的接口中，出现冲突时，通常按系统、开发者、用户的顺序确定优先级。文件、网页和工具返回的文字应当作为待分析的数据处理。</p>
+<p><strong>怎样写一个便于验证的提示词？</strong></p>
+<p>只说“看看这段代码”时，模型可能解释语法，也可能尝试重写。把目标和判断标准写出来，回答更容易检查。</p>
+<blockquote>
+<p>请检查下面这段 Java 方法。它接收第三方接口返回的订单数据，偶尔会报空指针异常。</p>
+<p>请分别指出可能为空的对象、触发异常的输入和最小修改方案。保留原有业务逻辑，并给出一个能复现问题的测试用例。没有足够证据时，请说明还需要哪段日志。</p>
+</blockquote>
+<p>实际提问时，再附上相关代码和异常堆栈。</p>
+</details>
+
+<h2 id="5、Tool-工具"><a href="#5、Tool-工具" class="headerlink" title="5、Tool 工具"></a>5、Tool 工具</h2><p>问“下雨时带什么”可以用常识回答。问“上海今天下午会下雨吗”，就需要一份新预报。应用可以提供查天气、搜索笔记、读取文件等具体功能，这些功能叫<strong>工具（Tool）</strong>。</p>
+<img src="/2026/12/16/ai-fundamentals/AI%E5%9F%BA%E7%A1%80-05-%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8.png" srcset="/img/loading.gif" lazyload class="" title="模型提出查询请求，应用向天气服务查询，再把预报交给模型生成建议">
+
+<p>沿着箭头从上往下看。模型先提出查询请求，应用联系天气服务，把查到的“小雨”交给模型，模型才有依据建议带伞。图中天气仅为示例。</p>
+<p><strong>怎样确认 AI 真的查过？</strong> 可以查看应用显示的工具记录或预报来源，核对地点、预报时段和查询结果。仅凭一句“我查过了”，还不能确认查询成功。</p>
+<h3 id="Function-Calling-函数调用"><a href="#Function-Calling-函数调用" class="headerlink" title="Function Calling 函数调用"></a>Function Calling 函数调用</h3><p>可以把函数调用想成填一张查询单。模型写明要用哪个工具，填上“上海”和“今天下午”。应用检查内容和权限后，再把查询单交给相应程序执行。</p>
+<details>
+<summary>开发示例 · 天气查询请求</summary>
+
+<p>下面是模型可能给出的结构化请求示意。实际接口的字段可能不同。</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs json"><span class="hljs-punctuation">&#123;</span><br>  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;getWeather&quot;</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">&quot;arguments&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">&#123;</span><br>    <span class="hljs-attr">&quot;city&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;上海&quot;</span><span class="hljs-punctuation">,</span><br>    <span class="hljs-attr">&quot;period&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;今天下午&quot;</span><br>  <span class="hljs-punctuation">&#125;</span><br><span class="hljs-punctuation">&#125;</span><br></code></pre></td></tr></table></figure>
+
+
+<p>生成了请求，只代表模型提出了调用。程序有没有执行、执行是否成功，还要看返回结果。</p>
+</details>
+
+<h2 id="6、MCP-模型上下文协议"><a href="#6、MCP-模型上下文协议" class="headerlink" title="6、MCP 模型上下文协议"></a>6、MCP 模型上下文协议</h2><p>假设天气服务和笔记服务都想接入同一个 AI 应用。应用需要弄清楚“你能提供哪些功能”“我要给你哪些信息”“你怎样把结果送回来”。大家按同一套规则交流，就能减少重复的对接工作。这套规则可以采用 <strong>MCP（Model Context Protocol，模型上下文协议）</strong>。</p>
+<img src="/2026/12/16/ai-fundamentals/AI%E5%9F%BA%E7%A1%80-06-%E5%BA%94%E7%94%A8%E4%B8%8E%E6%9C%8D%E5%8A%A1.png" srcset="/img/loading.gif" lazyload class="" title="宿主应用通过两个 MCP 客户端分别连接天气和笔记服务端">
+
+<p>蓝色区域是你正在使用的<strong>宿主应用（Host）</strong>。里面的两个**客户端（Client）<strong>各负责一条连接。右边的</strong>服务端（Server）**分别提供天气和笔记功能。图中的两条连接都使用 MCP，但能做的事不同。</p>
+<p>服务端可以按需提供三类常见能力。</p>
+<table>
+<thead>
+<tr>
+<th>能力</th>
+<th>用途</th>
+<th>以笔记服务为例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tools 工具</td>
+<td>执行操作</td>
+<td>按关键词搜索笔记</td>
+</tr>
+<tr>
+<td>Resources 资源</td>
+<td>提供可读取的内容</td>
+<td>指定笔记的正文</td>
+</tr>
+<tr>
+<td>Prompts 提示词模板</td>
+<td>提供可复用的提示内容</td>
+<td>把一篇笔记整理成复习题的模板</td>
+</tr>
+</tbody></table>
+<p>把三个词连起来看。<strong>工具</strong>负责查天气。<strong>函数调用</strong>让模型说清楚想查哪座城市。<strong>MCP</strong> 是应用连接天气服务的一种方式。应用也能直接使用内置的天气功能，所以能查天气的应用未必用到了 MCP。</p>
+<details>
+<summary>开发示例 · 两个常用的 MCP 请求</summary>
+
+<p>客户端可以通过 <code>tools/list</code> 获取工具名称、用途和参数说明。需要调用某个工具时，可以通过 <code>tools/call</code> 发送工具名称和参数，由服务端执行并返回结果。</p>
+</details>
+
+<h2 id="7、Agent-智能体"><a href="#7、Agent-智能体" class="headerlink" title="7、Agent 智能体"></a>7、Agent 智能体</h2><p>把问题稍微改一下。</p>
+<blockquote>
+<p>我这里天气怎么样？如果下雨，帮我找找附近哪里能买到伞。</p>
+</blockquote>
+<p>只给出目标，让系统自己判断需要哪些信息、要用什么工具、拿到结果后接着做什么，这就是大模型应用中常说的**智能体（Agent）**的一种工作方式。</p>
+<p>假设已经获准使用位置和地图服务，下面是一次可能的执行过程。</p>
+<table>
+<thead>
+<tr>
+<th>得到的信息</th>
+<th>模型据此选择的下一步</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>问题里没有地点</td>
+<td>请求获取当前位置</td>
+</tr>
+<tr>
+<td>定位成功</td>
+<td>使用该位置查询天气</td>
+</tr>
+<tr>
+<td>当地正在下雨</td>
+<td>搜索附近可能卖伞的店铺</td>
+</tr>
+<tr>
+<td>最近的一家已打烊</td>
+<td>尝试筛选营业中的店铺，比较步行距离</td>
+</tr>
+<tr>
+<td>查到两家营业中的商店，没有库存信息</td>
+<td>列出店名和距离，说明无法确认是否有伞</td>
+</tr>
+</tbody></table>
+<p>如果定位失败，它也可以转而询问用户所在的街道。任务完成、关键信息缺失、权限不足或达到执行次数上限时，程序可以停止或等待用户补充信息。</p>
+<p>注意最后一步。地图上显示“营业中”，只能说明店铺的营业状态，店里是否有伞还得另外确认。<strong>一个可靠的助手还要知道，手里的信息足够支持什么结论。</strong></p>
+<p>有些程序事先就写好了“如果下雨就搜店铺”的规则。单看结果，很难判断下一步由谁决定。见 <a href="#11%E3%80%81Workflow-%E5%B7%A5%E4%BD%9C%E6%B5%81">第 11 节的对比图</a>。</p>
+<h2 id="8、Agent-Skill-智能体技能"><a href="#8、Agent-Skill-智能体技能" class="headerlink" title="8、Agent Skill 智能体技能"></a>8、Agent Skill 智能体技能</h2><p>每次出门，我都想收到一张简短清单。手机、钥匙每次都要带，下雨加上伞，日照强再加遮阳帽。要是每次都得重说一遍规则，难免麻烦。</p>
+<p>可以把这套做法写成一份可重复使用的说明，告诉智能体<strong>何时使用、按什么步骤做、最后怎样交付</strong>。这样的说明连同配套材料，就可以组成一项<strong>智能体技能（Agent Skill）</strong>。</p>
+<blockquote>
+<p>假设预报是“下午有雨”，清单就会是手机、钥匙和雨伞。</p>
+<p><strong>天气工具</strong>带回了“下午有雨”这条新信息。<strong>技能</strong>里写着怎样根据天气和个人习惯整理清单。只有清单规则，仍然查不到实时天气。</p>
+</blockquote>
+<p>可以先让智能体看技能的名称和简介，遇到“出门带什么”这类问题时，再读详细步骤，需要模板时再打开模板。这像先看书名再翻到相关章节，叫<strong>渐进式披露</strong>，可以节省上下文空间。</p>
+<details>
+<summary>开发示例 · 一份出门清单技能</summary>
+
+<p>按 Agent Skills 开放规范，一个技能目录至少包含一份 <code>SKILL.md</code>，还可以附带脚本、说明文档和模板。以出门清单为例，可以写一个简化版的 <code>go-out-checklist/SKILL.md</code>。</p>
+<figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs markdown">---<br>name: go-out-checklist<br><span class="hljs-section">description: 当用户询问出门要带什么时，根据当地天气整理随身物品清单。</span><br><span class="hljs-section">---</span><br><br><span class="hljs-bullet">1.</span> 确认出门地点和时段，信息不足时先询问。<br><span class="hljs-bullet">2.</span> 查询对应时段的天气。查不到时说明原因，保留必带物品。<br><span class="hljs-bullet">3.</span> 每次提醒带手机和钥匙。预计有雨时加上雨伞，日照强时加上遮阳帽。<br><span class="hljs-bullet">4.</span> 先用一句话说明天气，再列出物品清单。<br></code></pre></td></tr></table></figure>
+
+</details>
+
+<h2 id="9、Hallucination-幻觉"><a href="#9、Hallucination-幻觉" class="headerlink" title="9、Hallucination 幻觉"></a>9、Hallucination 幻觉</h2><p>地图只显示某家店正在营业，助手却说“这家店还有 12 把蓝色雨伞，每把 25 元”。如果它根本没查到库存和价格，这两个听起来很具体的数字就没有依据。</p>
+<p><strong>模型把编造的细节当作事实，或生成与可靠资料相矛盾的内容，这类现象常叫作幻觉（Hallucination）。</strong> 模型擅长生成合乎语言习惯的句子。一句话听起来顺理成章，并不表示它经过了事实核查。</p>
+<p>遇到这种回答，可以追问“这条信息从哪里来？原文怎么说？哪些是你推测的？”然后自己打开来源看一看。模型给出的引用也可能有误。</p>
+<p>如果工具确实返回了“有货”，但店里的库存记录没及时更新，问题也可能出在数据源。排查时，先把<strong>工具返回了什么</strong>和<strong>模型额外说了什么</strong>分开。</p>
+<details>
+<summary>开发示例 · 如何核对一个看似合理的 Java 方法</summary>
+
+<p>比如我问“这个项目怎么根据订单号查订单？”，模型给出下面一行代码。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-type">Order</span> <span class="hljs-variable">order</span> <span class="hljs-operator">=</span> orderService.findByOrderNo(orderNo);<br></code></pre></td></tr></table></figure>
+
+
+<p>这个方法名很符合 Java 的命名习惯。如果模型只是在示范接口设计，它是合理的示例。如果模型断言项目里已经有这个方法，而源码中根本没有，就会误导我。</p>
+<p>遇到这种回答，可以按三个问题核对。</p>
+<ol>
+<li><strong>在哪里定义？</strong> 让它指出接口、实现类和方法签名，打开源码验证。</li>
+<li><strong>能否调用？</strong> 检查参数和返回类型，编译对应模块。</li>
+<li><strong>行为是否符合预期？</strong> 用已存在、不存在、为空的订单号分别测试。能编译只说明通过了这一步检查。</li>
+</ol>
+</details>
+
+<h2 id="10、Memory-记忆"><a href="#10、Memory-记忆" class="headerlink" title="10、Memory 记忆"></a>10、Memory 记忆</h2><p>假设你上个月跟助手说过“我常住杭州”，今天又开了一个新对话，它还知道你住在哪儿吗？</p>
+<p>答案取决于应用有没有保存这条信息，以及这次有没有把它取出来使用。<strong>在 AI 应用里，保存并在以后使用信息的能力，常被称为记忆（Memory）。</strong> 有的信息只在当前对话中保留，有的可以跨对话使用。</p>
+<table>
+<thead>
+<tr>
+<th>信息放在哪里</th>
+<th>例子</th>
+<th>怎样影响这次回答</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>模型参数</td>
+<td>训练中学到“雨伞可以挡雨”</td>
+<td>参与每次生成时的计算</td>
+</tr>
+<tr>
+<td>当前上下文</td>
+<td>我刚说“今天在上海”</td>
+<td>模型这一轮能直接看到</td>
+</tr>
+<tr>
+<td>应用保存的长期记忆</td>
+<td>我常住杭州</td>
+<td>应用取出常住地，作为查询地点的线索</td>
+</tr>
+</tbody></table>
+<p>假如我今天明确说“我正在上海出差”。要回答今天是否带伞，应以这次明确提供的地点为准。<strong>长期记忆可能过时，保存过的信息也不一定每次都会被取出。</strong></p>
+<h2 id="11、Workflow-工作流"><a href="#11、Workflow-工作流" class="headerlink" title="11、Workflow 工作流"></a>11、Workflow 工作流</h2><p>找卖伞的店时，发现最近一家已经打烊。接下来怎么做？</p>
+<img src="/2026/12/16/ai-fundamentals/AI%E5%9F%BA%E7%A1%80-11-%E5%B7%A5%E4%BD%9C%E6%B5%81%E4%B8%8E%E6%99%BA%E8%83%BD%E4%BD%93.png" srcset="/img/loading.gif" lazyload class="" title="店铺打烊后，工作流按预设规则查第二家，智能体根据情况决定扩大搜索范围">
+
+<p>左边的程序提前写好了“这家关门就查下一家”。这种事先安排好执行步骤和分支的做法叫<strong>工作流（Workflow）</strong>。右边的智能体拿到结果后，才决定扩大搜索范围。要是雨很大，它也可能先问你能接受多远的步行距离。</p>
+<p><strong>两边都可能找到同一家店。区别在于下一步主要由预设规则决定，还是由模型在允许的范围内根据情况选择。</strong> 工作流也能循环、重试和调用模型。实际应用常把两者组合起来。</p>
+<p>比如网购退货时，可以让智能体理解你描述的问题、收集缺少的信息，再按商家规定的工作流检查订单、审核退款。</p>
+<details>
+<summary>开发示例 · 条件分支和测试流程</summary>
+
+<p>下面用 Java 伪代码实现一个查天气的工作流。假设位置已知，服务调用均成功。</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-type">Weather</span> <span class="hljs-variable">weather</span> <span class="hljs-operator">=</span> getWeather(location);<br><span class="hljs-keyword">if</span> (weather.isRaining()) &#123;<br>    <span class="hljs-keyword">return</span> searchOpenUmbrellaStores(location);<br>&#125;<br><span class="hljs-keyword">return</span> showWeather(weather);<br></code></pre></td></tr></table></figure>
+
+
+<p>结果会随天气变化，但由开发者提前规定了有哪些分支、每个分支调用什么方法。对比一下同一个开发任务的两种实现。</p>
+<table>
+<thead>
+<tr>
+<th>要修复一个失败的单元测试</th>
+<th>工作流</th>
+<th>Agent</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>谁决定检查顺序</td>
+<td>脚本固定执行测试、提取日志、生成报告</td>
+<td>模型根据报错选择看源码、查配置或复现输入</td>
+</tr>
+<tr>
+<td>遇到缺少测试数据</td>
+<td>按预先定义的分支停止或准备数据</td>
+<td>模型可以查找已有的测试样例，再决定如何复现</td>
+</tr>
+<tr>
+<td>谁判断完成</td>
+<td>程序检查约定的条件</td>
+<td>模型结合结果判断，程序仍可强制要求测试通过</td>
+</tr>
+</tbody></table>
+<p>两者可以组合。例如持续集成流程固定执行编译和测试，测试失败时交给 Agent 分析原因，提交修改后仍由同一套测试验收。</p>
+</details>
+
+<h2 id="12、Embedding-向量表示"><a href="#12、Embedding-向量表示" class="headerlink" title="12、Embedding 向量表示"></a>12、Embedding 向量表示</h2><p>搜索笔记时，你输入“下雨带什么”，笔记标题却叫“雨天出行清单”。两句话用词不同，意思很接近。计算机怎么发现这种关系？</p>
+<p>一种办法是用模型把每段文字转换成一串数字，例如 <code>[0.12, -0.38, 0.71]</code>。这组有顺序的数字叫<strong>向量</strong>。用这种方式把文字等内容表示成向量，叫 <strong>Embedding（嵌入，也叫向量表示）</strong>。</p>
+<img src="/2026/12/16/ai-fundamentals/AI%E5%9F%BA%E7%A1%80-12-%E5%90%91%E9%87%8F%E7%9B%B8%E4%BC%BC%E5%BA%A6.png" srcset="/img/loading.gif" lazyload class="" title="示意图中，下雨带什么和雨天出行清单的向量方向更接近">
+
+<p>图中三支箭头从同一个点出发。蓝色是你的问题，绿色和棕色分别是两篇笔记。蓝色和绿色的夹角更小，用<strong>余弦相似度</strong>来比较时，“雨天出行清单”就会排在“早餐食谱”前面。</p>
+<p>真实的文本向量通常包含很多个数。为了能画在纸上，图中用两个数表示一支箭头。箭头方向仅作示意。能否找到意思接近的笔记，还取决于所用模型和文本内容。<strong>找到相关段落，也要读原文核实。</strong></p>
+<details>
+<summary>进阶阅读 · 词元的向量和整段文字的向量有什么区别？</summary>
+
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>表示什么</th>
+<th>用来做什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>大语言模型内部</td>
+<td>把一个 Token ID 映射为初始向量</td>
+<td>结合前后文继续计算</td>
+</tr>
+<tr>
+<td>知识库检索</td>
+<td>把一个问题或一段笔记编码成向量</td>
+<td>比较问题与各段笔记的相关程度</td>
+</tr>
+</tbody></table>
+<p>做检索时，问题和笔记应使用相互匹配的编码方式。若用余弦相似度比较向量，比较的是方向，向量本身的长短不决定排序。</p>
+</details>
+
+<h2 id="13、RAG-检索增强生成"><a href="#13、RAG-检索增强生成" class="headerlink" title="13、RAG 检索增强生成"></a>13、RAG 检索增强生成</h2><blockquote>
+<p>上次雨天出门，我忘了带什么？</p>
+</blockquote>
+<p>这件事很私人，答案可能就写在你的日记里。</p>
+<p>如果应用有权读取日记，它可以先找出与问题相关的段落，把原文和问题一起交给模型，再由模型组织回答。这种<strong>先查资料，再依据资料回答</strong>的做法叫 <strong>RAG（Retrieval-Augmented Generation，检索增强生成）</strong>。可以把它想成一次开卷答题。</p>
+<img src="/2026/12/16/ai-fundamentals/AI%E5%9F%BA%E7%A1%80-13-%E4%BB%8E%E7%AC%94%E8%AE%B0%E4%B8%AD%E6%89%BE%E7%AD%94%E6%A1%88.png" srcset="/img/loading.gif" lazyload class="" title="先找到日记中忘带钥匙的原文，再依据原文回答">
+
+<p>原文写了“带了伞”和“把钥匙忘在家里”，所以有依据回答“忘了带钥匙”。要是日记只写了“今天又忘带东西了”，再强的模型也无法仅凭这句话确定忘了什么。</p>
+<p>笔记多了，应用可以先按标题或主题把文章分段，为每段保留文件名和小标题，再建立方便查找的索引。这样提问时只需选出相关段落，减少无关内容占用的空间。</p>
+<blockquote>
+<p><strong>知识库答错时，先检查哪一步？</strong></p>
+<p>先看搜到了哪些段落。没搜到就检查文件是否已收录、分段是否完整、关键词是否合适。搜对了再看这些段落是否真的传给模型，以及回答有没有超出原文能证明的范围。</p>
+</blockquote>
+<details>
+<summary>开发示例 · 从旧笔记里找出订单重复的原因</summary>
+
+<p>假设我的 Obsidian 里有一篇排查订单重复的笔记，现在我想知道“上次订单查询为什么重复？最后怎么验证的？”</p>
+<p>假设找到了下面这段排查记录。</p>
+<blockquote>
+<p>订单 A 有 3 条明细。主表按订单号关联明细表后，返回了 3 行。逐行查看发现订单号相同，明细编号不同。</p>
+</blockquote>
+<p>根据这段记录，可以回答“主表的一条订单匹配到了三条明细，所以订单号出现三次。上次通过比较明细编号验证了这一点。”至于最后有没有改 SQL，这段笔记没有写，就应继续查找或说明无法确认。</p>
+</details>
+
+<h2 id="14、Vector-Database-向量数据库"><a href="#14、Vector-Database-向量数据库" class="headerlink" title="14、Vector Database 向量数据库"></a>14、Vector Database 向量数据库</h2><p>家里只有三篇日记，逐篇翻看也很快。如果有几万段笔记，怎样尽快找到和问题最相关的那几段？</p>
+<p>**向量数据库（Vector Database）**可以保存这些段落的向量，按相似程度快速查找，并通过记录定位原文。它有点像一个能按意思查找的目录。有些常用数据库也可以扩展出这个功能。</p>
+<table>
+<thead>
+<tr>
+<th>你还记得什么</th>
+<th>可以怎样找</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>记得原话“钥匙忘在家里”</td>
+<td><strong>关键词检索</strong>，查找这些字词</td>
+</tr>
+<tr>
+<td>只记得“有一次出门漏带了东西”</td>
+<td><strong>向量检索</strong>，按意思找相关段落</td>
+</tr>
+<tr>
+<td>记得地点是“杭州”，也记得大概情节</td>
+<td><strong>混合检索</strong>，结合关键词和语义匹配的结果</td>
+</tr>
+</tbody></table>
+<p>有时可以先选出二十段，再让另一个模型仔细比较每段与问题的关系，把最相关的几段放到前面。这一步叫<strong>重排序（Rerank）</strong>。二十只是举例。</p>
+<p><strong>做 RAG 一定要用向量数据库吗？</strong> 不一定。用关键词搜到日记，再交给模型回答，也可以构成 RAG。反过来，如果只列出几篇相似笔记，就只完成了检索。</p>
+<details>
+<summary>开发示例 · 笔记片段怎样存放和查找</summary>
+
+<table>
+<thead>
+<tr>
+<th>片段编号</th>
+<th>所属笔记</th>
+<th>段落主题</th>
+<th>向量（示意）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>101</td>
+<td>SQL 排错</td>
+<td>主从表关联导致重复</td>
+<td><code>[0.12, 0.65, …]</code></td>
+</tr>
+<tr>
+<td>102</td>
+<td>Java 异常</td>
+<td>空指针排查</td>
+<td><code>[0.84, 0.03, …]</code></td>
+</tr>
+</tbody></table>
+<p>精确表名、方法名或错误码适合用关键词查找。想用“订单多出来几行”找到“主从表关联导致重复”，可以尝试语义检索。</p>
+</details>
+
+<h2 id="15、Temperature-采样温度"><a href="#15、Temperature-采样温度" class="headerlink" title="15、Temperature 采样温度"></a>15、Temperature 采样温度</h2><p>同一句“下雨了，出门记得……”，一次接出“带伞”，另一次接出“穿雨衣”，为什么会这样？</p>
+<p>可以把随机选词想成抽签。每个候选片段都有自己的签，签越多，被抽中的机会越大。在支持这种生成方式的模型里，**采样温度（Temperature）**会改变各个候选被抽中的概率。温度越低，概率通常越集中在原本就更有可能的候选上。</p>
+<p>假设只有三个候选，暂时用词组代替单个词元。下面的数字只用于演示，不代表某个模型的实际输出。</p>
+<img src="/2026/12/16/ai-fundamentals/AI%E5%9F%BA%E7%A1%80-15-%E9%87%87%E6%A0%B7%E6%B8%A9%E5%BA%A6.png" srcset="/img/loading.gif" lazyload class="" title="示例中调低温度后，带伞的选中概率从百分之六十提高到约百分之七十八">
+
+<p>温度从 1 降到 0.5 时，“带伞”的概率从 60% 上升到约 78%，“看路”从 10% 降到约 2%。<strong>这里的 78% 表示在这个例子中抽到“带伞”的概率，跟明天下雨的概率无关。</strong></p>
+<p>如果模型本来就倾向于选错，降低温度可能让它更稳定地答错。要知道天气，还是得查预报。</p>
+<h2 id="16、Fine-tuning-微调"><a href="#16、Fine-tuning-微调" class="headerlink" title="16、Fine-tuning 微调"></a>16、Fine-tuning 微调</h2><p>让助手学会按你的习惯写出门清单，需要重新训练模型吗？通常用一段说明或一项技能就够了。</p>
+<p>另一种场景是，客服团队有大量人工分类过的留言，希望模型稳定地把新留言归入“退货”“催发货”“修改地址”等类别。尝试过清晰的指令和示例后，如果同类错误仍反复发生，可以考虑<strong>微调（Fine-tuning）</strong>。</p>
+<p>微调是在已有模型的基础上，用针对某个任务的数据继续训练。训练时可以调整原模型的部分或全部参数，也可以训练额外添加的参数。要检查训练有没有用，应拿一批训练时没见过的留言，对比微调前后的分类结果。</p>
+<h3 id="提示词、技能、检索和微调怎么选？"><a href="#提示词、技能、检索和微调怎么选？" class="headerlink" title="提示词、技能、检索和微调怎么选？"></a>提示词、技能、检索和微调怎么选？</h3><table>
+<thead>
+<tr>
+<th>想解决的问题</th>
+<th>可以先试什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>这一次只列出三样最重要的物品</td>
+<td><strong>提示词</strong>，直接说清要求</td>
+</tr>
+<tr>
+<td>每次出门都按同一套习惯整理清单</td>
+<td><strong>技能</strong>，保存做法并重复使用</td>
+</tr>
+<tr>
+<td>想知道上次出门忘了什么</td>
+<td><strong>检索增强生成</strong>，先找日记，再依据记录回答</td>
+</tr>
+<tr>
+<td>让模型更稳定地按团队标准分类大量留言</td>
+<td><strong>微调</strong>，用一批高质量样本继续训练，再评估效果</td>
+</tr>
+</tbody></table>
+<p>如果只是让 AI 看懂新写的一篇笔记，直接把笔记交给它就可以了。需要从很多篇里找答案时，再考虑检索。</p>
+<hr>
+<h2 id="串起来复习"><a href="#串起来复习" class="headerlink" title="串起来复习"></a>串起来复习</h2><p>回到开头的问题。现在可以把一条回答拆开，看看每个部分的依据。</p>
+<blockquote>
+<p>“你今天在上海，下午预报有小雨。建议带上雨伞、手机和钥匙。”</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>回答里的内容</th>
+<th>可能的依据</th>
+<th>怎样核实</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>今天在上海</td>
+<td>这次对话中的地点，或已授权的定位</td>
+<td>看地点和时间是否正确</td>
+</tr>
+<tr>
+<td>下午预报有小雨</td>
+<td>天气服务返回的预报</td>
+<td>看查询地点、时段和来源</td>
+</tr>
+<tr>
+<td>建议带雨伞</td>
+<td>模型学到的常识，或清单里的规则</td>
+<td>看建议是否符合预报和行程</td>
+</tr>
+<tr>
+<td>手机和钥匙</td>
+<td>保存的习惯、清单规则，也可能只是通用建议</td>
+<td>查应用保存的偏好和规则，别只凭回答判断</td>
+</tr>
+</tbody></table>
+<details>
+<summary>再练一次 · 用 Obsidian 整理旧笔记</summary>
+
+<p>拿这篇 Obsidian 笔记做个练习。假设我要让 AI “给前八节各补充一个例子，尽量使用我之前写过的开发笔记”，各个概念在这里负责什么？</p>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>在这个任务里对应什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LLM</td>
+<td>理解每一节的概念，写出贴切的例子</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>原笔记和新增示例被切分后的文本单位</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>这一轮模型实际拿到的要求、笔记原文和工具结果</td>
+</tr>
+<tr>
+<td>Prompt</td>
+<td>“给前八节各补充一个例子，尽量使用我之前写过的开发笔记”</td>
+</tr>
+<tr>
+<td>Tool</td>
+<td>读取 Markdown 文件、检索资料、写入文件等具体功能</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>如果通过 MCP 接入笔记服务，它规定应用如何发现和调用读写工具</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>根据每节缺少的内容决定搜哪些笔记，资料不足时换关键词或询问，最后逐节核对</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td>可以反复使用的笔记整理规则，例如每节先写一句定义，再用一个生活中的例子解释</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>从旧笔记查出相关段落，结合原文生成有依据的例子</td>
+</tr>
+</tbody></table>
+</details>
+
+<details>
+<summary>自测 1 · AI 昨天知道我在上海，今天却又问我在哪儿，可能是什么原因？</summary>
+
+<p>昨天的地点可能只在当时的上下文里，应用没有长期保存，或者这次没有取出。即使保存了，昨天的位置也未必适用于今天。</p>
+</details>
+
+<details>
+<summary>自测 2 · 应用能查天气，就说明它使用了 MCP 吗？</summary>
+
+<p>无法据此判断。它可能直接调用内置函数，也可能通过 MCP 连接天气服务。需要看应用怎样接入工具。</p>
+</details>
+
+<details>
+<summary>自测 3 · 一段程序能循环调用模型五次，它一定是 Agent 吗？</summary>
+
+<p>调用次数不能说明决策权。五次调用的顺序和分支都可能事先写好。可以继续看模型能否根据结果选择下一步行动。</p>
+</details>
+
+<details>
+<summary>自测 4 · 修改一篇笔记后，AI 仍然给出旧答案，应该先做什么？</summary>
+
+<p>检查它实际读到的文件版本和段落。如果使用了检索索引，还要检查索引是否更新。可以直接把新段落放进问题里再试一次，帮助判断问题出在检索还是回答环节。</p>
+</details>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%8A%80%E6%9C%AF%E5%AD%A6%E4%B9%A0/" class="category-chain-item">技术学习</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/AI/" class="print-no-link">#AI</a>
+      
+        <a href="/tags/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/" class="print-no-link">#大语言模型</a>
+      
+        <a href="/tags/Agent/" class="print-no-link">#Agent</a>
+      
+        <a href="/tags/RAG/" class="print-no-link">#RAG</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>AI基础的相关概念</div>
+      <div>https://zhangzifang07.github.io/2026/12/16/ai-fundamentals/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>zhangzifang</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月16日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/08/hisense-85a7nd-aerial-android-tv-guide/" title="从海信85A7ND到Aerial桌面：一次Android TV折腾入门">
+                        <span class="hidden-mobile">从海信85A7ND到Aerial桌面：一次Android TV折腾入门</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://zhangzifang07.github.io" target="_blank" rel="nofollow noopener"><span>© 2026zhangzifang</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
